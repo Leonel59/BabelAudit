@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BabelAudit — 6 Prototipos de Logo Oficial (SVG)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    background: #060709; color: #f4f2ec; line-height: 1.45;
+  }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(14px); background: rgba(6,7,9,0.88);
+    border-bottom: 1px solid rgba(244,242,236,0.1); padding: 16px 24px;
+  }
+  .hw { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  h1 { font-size: 18px; letter-spacing: -0.02em; }
+  .sub { font: 500 12px "JetBrains Mono", monospace; color: #9a9589; }
+  main { max-width: 1240px; margin: 28px auto 64px; padding: 0 24px; display: grid; gap: 22px; }
+  .trilogy {
+    background: #0d0f14; border: 1px solid rgba(244,242,236,0.1); border-radius: 16px;
+    padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
+  }
+  .trilogy-items { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+  .sib { display: flex; align-items: center; gap: 10px; font: 700 15px Georgia, serif; color: #f4f2ec; }
+  .sib span { color: #9a9589; font: 500 11px "JetBrains Mono", monospace; display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+  .card {
+    background: #0e1016; border: 1px solid rgba(244,242,236,0.11); border-radius: 16px;
+    padding: 18px; display: grid; gap: 14px;
+  }
+  .chead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .chead h2 { font-size: 15px; font-weight: 700; }
+  .chead p { font-size: 12px; color: #9a9589; margin-top: 3px; }
+  button {
+    cursor: pointer; font: 600 11px "JetBrains Mono", monospace;
+    padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(232,152,62,0.5);
+    background: rgba(232,152,62,0.1); color: #e8983e; white-space: nowrap;
+  }
+  button:hover { background: #e8983e; color: #060709; }
+  .previews { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .box {
+    border-radius: 12px; padding: 22px 12px; display: grid; place-items: center; gap: 10px;
+    border: 1px solid rgba(244,242,236,0.08);
+  }
+  .box.dark { background: #060709; color: #f4f2ec; }
+  .box.light { background: #f4f2ec; color: #0f1012; }
+  .lockup { display: flex; align-items: center; gap: 8px; font: 700 14px "Inter", sans-serif; letter-spacing: -0.02em; }
+  .fav-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 10px; border-top: 1px solid rgba(244,242,236,0.08);
+    font: 500 11px "JetBrains Mono", monospace; color: #9a9589;
+  }
+  .fav-icons { display: flex; align-items: center; gap: 10px; }
+  .fav-bg { width: 32px; height: 32px; border-radius: 7px; background: #060709; border: 1px solid rgba(244,242,236,0.16); display: grid; place-items: center; }
+  .fav-bg.l { background: #f4f2ec; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hw">
+    <div>
+      <h1>BabelAudit — 6 Prototipos de Logo Oficial (SVG Puro)</h1>
+      <div class="sub">Diseñados para hacer familia con Colophon (Twin Spines) y Astrolabe (Orbital Core)</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Sibling family context -->
+  <section class="trilogy">
+    <div>
+      <div class="sub" style="color:#e8983e;">FAMILIA EXISTENTE (REFERENCIA)</div>
+      <div style="font-size:13px;color:#c7c2b6;margin-top:2px;">El ganador debe sentirse hermano directo de estos dos:</div>
+    </div>
+    <div class="trilogy-items">
+      <div class="sib">
+        <svg viewBox="0 0 120 120" width="42" height="42">
+          <rect x="26" y="24" width="16" height="72" rx="4" fill="#f2ede2"/>
+          <rect x="52" y="24" width="16" height="72" rx="4" fill="#f2ede2" opacity="0.55"/>
+          <rect x="78" y="26" width="16" height="68" rx="4" transform="rotate(14 86 60)" fill="#e8983e"/>
+        </svg>
+        <div>Colophon<span>Twin Spines + Slash</span></div>
+      </div>
+      <div class="sib">
+        <svg viewBox="0 0 64 64" width="42" height="42">
+          <circle cx="32" cy="32" r="22" fill="none" stroke="#f2ede2" stroke-width="2.2"/>
+          <ellipse cx="32" cy="32" rx="28" ry="7.5" transform="rotate(-24 32 32)" fill="none" stroke="#c8a25a" stroke-width="1.8"/>
+          <polygon points="32,6 34.4,25.5 29.6,25.5" fill="#f2ede2"/>
+          <polygon points="32,58 34.4,38.5 29.6,38.5" fill="#f2ede2"/>
+          <circle cx="32" cy="32" r="4.2" fill="#e8983e"/>
+        </svg>
+        <div>Astrolabe<span>Orbital Core</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid" id="grid"></section>
+</main>
+
+<script>
+const LOGOS = [
+  {
+    id: "l1-babel-steps",
+    name: "L1 · Babel Steps (Torre desplazada)",
+    desc: "3 capas escalonadas (ES · EN · SPG); la capa superior ámbar desplazada simboliza el paquete fantasma 404.",
+    svg: (ink, acc) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="BabelAudit">
+      <rect x="20" y="76" width="80" height="16" rx="4" fill="${ink}"/>
+      <rect x="30" y="52" width="60" height="16" rx="4" fill="${ink}" opacity="0.58"/>
+      <rect x="48" y="28" width="44" height="16" rx="4" fill="${acc}"/>
+    </svg>`,
+  },
+  {
+    id: "l2-twin-brackets",
+    name: "L2 · Twin Brackets (ES | EN + 404)",
+    desc: "Dos llaves de código opuestas (bilingüe) con un núcleo ámbar en el centro: auditoría exacta de dependencias.",
+    svg: (ink, acc) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="BabelAudit">
+      <path d="M44 26 H30 A6 6 0 0 0 24 32 V88 A6 6 0 0 0 30 94 H44" fill="none" stroke="${ink}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M76 26 H90 A6 6 0 0 1 96 32 V88 A6 6 0 0 1 90 94 H76" fill="none" stroke="${ink}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.58"/>
+      <circle cx="60" cy="60" r="10" fill="${acc}"/>
+    </svg>`,
+  },
+  {
+    id: "l3-split-cube",
+    name: "L3 · Split Package (Cubo OK / 404)",
+    desc: "Paquete de npm/PyPI partido: mitad izquierda sólida (paquete real) y mitad derecha en trazo punteado ámbar (fantasma).",
+    svg: (ink, acc) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="BabelAudit">
+      <polygon points="60,18 22,40 22,82 60,104 60,62" fill="${ink}"/>
+      <polygon points="60,18 98,40 98,82 60,104 60,62" fill="none" stroke="${acc}" stroke-width="6.5" stroke-linejoin="round" stroke-dasharray="10 7"/>
+      <line x1="60" y1="62" x2="22" y2="40" stroke="#060709" stroke-width="4" opacity="0.35"/>
+      <circle cx="79" cy="60" r="6" fill="${acc}"/>
+    </svg>`,
+  },
+  {
+    id: "l4-babel-slash",
+    name: "L4 · Babel B + Slash (Hermano de Colophon)",
+    desc: "Hermano directo del Twin Spines + Slash: geometría brutalmente limpia con dos nodos B y barra oblicua ámbar.",
+    svg: (ink, acc) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="BabelAudit">
+      <rect x="24" y="24" width="16" height="72" rx="4" fill="${ink}"/>
+      <rect x="46" y="24" width="34" height="31" rx="8" fill="${ink}" opacity="0.58"/>
+      <rect x="46" y="61" width="38" height="35" rx="8" fill="${acc}"/>
+      <line x1="88" y1="22" x2="72" y2="98" stroke="${ink}" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+    </svg>`,
+  },
+  {
+    id: "l5-amber-orb",
+    name: "L5 · Amber Meridian Orb (Hijo del Hero V2-B)",
+    desc: "La versión minimalista de la propia esfera 3D de tu portada BabelAudit — coherencia visual 100% entre logo y web.",
+    svg: (ink, acc) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="BabelAudit">
+      <circle cx="60" cy="60" r="36" fill="none" stroke="${ink}" stroke-width="7"/>
+      <ellipse cx="60" cy="60" rx="48" ry="15" transform="rotate(-22 60 60)" fill="none" stroke="${acc}" stroke-width="6.5"/>
+      <circle cx="60" cy="60" r="8" fill="${acc}"/>
+    </svg>`,
+  },
+  {
+    id: "l6-ghost-layer",
+    name: "L6 · Ghost Layer (Real vs. Alucinado)",
+    desc: "Dos diamantes superpuestos: el paquete verificado atrás y su doble fantasma desplazado al frente en ámbar.",
+    svg: (ink, acc) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="BabelAudit">
+      <rect x="28" y="34" width="48" height="48" rx="10" transform="rotate(45 52 58)" fill="${ink}" opacity="0.92"/>
+      <rect x="44" y="38" width="48" height="48" rx="10" transform="rotate(45 68 62)" fill="none" stroke="${acc}" stroke-width="7" stroke-dasharray="12 8"/>
+      <circle cx="68" cy="62" r="7" fill="${acc}"/>
+    </svg>`,
+  },
+];
+
+const grid = document.getElementById("grid");
+LOGOS.forEach((l) => {
+  const darkSvg = l.svg("#f4f2ec", "#e8983e");
+  const lightSvg = l.svg("#0f1012", "#a65712");
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="chead">
+      <div><h2>${l.name}</h2><p>${l.desc}</p></div>
+      <button data-dl="${l.id}">SVG</button>
+    </div>
+    <div class="previews">
+      <div class="box dark">
+        <div style="width:74px;height:74px;">${darkSvg}</div>
+        <div class="lockup"><span style="width:20px;height:20px;display:inline-flex;">${darkSvg}</span><span>BabelAudit</span></div>
+      </div>
+      <div class="box light">
+        <div style="width:74px;height:74px;">${lightSvg}</div>
+        <div class="lockup"><span style="width:20px;height:20px;display:inline-flex;">${lightSvg}</span><span>BabelAudit</span></div>
+      </div>
+    </div>
+    <div class="fav-row">
+      <span>Favicon 20px / 32px</span>
+      <div class="fav-icons">
+        <div class="fav-bg"><div style="width:20px;height:20px;">${darkSvg}</div></div>
+        <div class="fav-bg l"><div style="width:20px;height:20px;">${lightSvg}</div></div>
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-dl]");
+  if (!btn) return;
+  const l = LOGOS.find(x => x.id === btn.dataset.dl);
+  if (!l) return;
+  const blob = new Blob([l.svg("#f4f2ec", "#e8983e")], { type: "image/svg+xml;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `babelaudit-${l.id}.svg`;
+  a.click();
+});
+</script>
+</body>
+</html>
