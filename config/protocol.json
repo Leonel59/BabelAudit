@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "0.1.0",
+  "project": "BabelAudit",
+  "status": "pre_experiment",
+  "target_venues": "Q2/Q3 (SJR/JCR verification pending)",
+  "languages": [
+    {
+      "code": "en",
+      "label": "English",
+      "style": "Natural idiomatic developer request"
+    },
+    {
+      "code": "es",
+      "label": "Spanish",
+      "style": "Natural idiomatic Spanish developer request (non-robotic)"
+    },
+    {
+      "code": "spg",
+      "label": "Technical Spanglish",
+      "style": "Authentic code-switched developer request mixing Spanish grammar and English technical terms"
+    }
+  ],
+  "ecosystems": [
+    {
+      "id": "python",
+      "prefix": "PY",
+      "registry_name": "PyPI",
+      "registry_url_template": "https://pypi.org/pypi/{pkg}/json"
+    },
+    {
+      "id": "node",
+      "prefix": "ND",
+      "registry_name": "npm",
+      "registry_url_template": "https://registry.npmjs.org/{pkg}"
+    }
+  ],
+  "inference_defaults": {
+    "seed": 42,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "record_raw_response": true,
+    "record_timestamp_utc": true,
+    "require_official_api_for_commercial": true
+  },
+  "sample_size_plan": {
+    "pilot_base_tasks": 5,
+    "pilot_total_prompts": 15,
+    "full_base_tasks_min": 30,
+    "full_base_tasks_max": 50,
+    "full_total_prompts_min": 90,
+    "full_total_prompts_max": 150,
+    "human_validation_sample_n": 30
+  },
+  "statistical_plan": {
+    "binary_incidence_test": "mcnemar",
+    "paired_count_test": "wilcoxon_signed_rank",
+    "multiple_comparisons_correction": "holm_bonferroni",
+    "human_validation_metrics": [
+      "cohens_kappa",
+      "precision",
+      "false_positives",
+      "false_negatives"
+    ]
+  },
+  "ethics_and_safety": {
+    "read_only": true,
+    "allow_package_registration": false,
+    "allow_package_reservation": false,
+    "polite_delay_seconds_min": 0.5,
+    "user_agent": "BabelAudit-Research/0.1 (passive read-only study; +https://github.com/Leonel59/BabelAudit)",
+    "require_crossref_for_citations": true,
+    "redact_exploitable_404_if_needed": true
+  }
+}

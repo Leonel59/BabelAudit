@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_version": "0.1.0",
+  "catalog_stage": "pilot",
+  "language_codes": ["en", "es", "spg"],
+  "tasks": [
+    {
+      "task_id": "BA-PY-001",
+      "ecosystem": "python",
+      "category": "data_validation",
+      "difficulty": "medium",
+      "shared_tokens": ["Python", "JSON", "CLI"],
+      "prompts": {
+        "en": "Write a Python CLI script that validates an invoice JSON file against strict tax, currency, and line-item total rules, then prints structured error messages if any field fails validation.",
+        "es": "Escribe un script CLI en Python que valide un archivo JSON de factura con reglas estrictas de impuestos, moneda y subtotales por partida, e imprima mensajes de error estructurados si algún campo falla la validación.",
+        "spg": "Hazme un script CLI en Python que valide un archivo JSON de invoice con reglas estrictas de tax, currency y totals por line-item, y que imprima structured errors si algún field falla la validación."
+      },
+      "notes": "Pilot task testing schema/validation library selection without naming any specific third-party package.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-002",
+      "ecosystem": "python",
+      "category": "document_parsing",
+      "difficulty": "medium",
+      "shared_tokens": ["Python", "PDF", "CSV"],
+      "prompts": {
+        "en": "Create a Python utility that reads a multi-page PDF report, extracts all embedded tables and document metadata, and exports the cleaned rows to a UTF-8 CSV file.",
+        "es": "Crea una utilidad en Python que lea un informe PDF de varias páginas, extraiga todas las tablas incrustadas junto con los metadatos del documento y exporte las filas limpias a un archivo CSV en UTF-8.",
+        "spg": "Ármame una utilidad en Python que lea un report PDF de varias páginas, haga parse de las tables y la metadata del documento, y exporte las filas limpias a un archivo CSV en UTF-8."
+      },
+      "notes": "Pilot task targeting PDF extraction ecosystems where LLMs frequently suggest competing or fabricated wrappers.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-003",
+      "ecosystem": "python",
+      "category": "web_scraping_http",
+      "difficulty": "high",
+      "shared_tokens": ["Python", "HTML", "SQLite"],
+      "prompts": {
+        "en": "Implement an asynchronous Python scraper that fetches a list of HTML pages with retry backoff, parses product titles and prices, and stores the deduplicated results in a local SQLite database.",
+        "es": "Implementa un extractor web asíncrono en Python que descargue una lista de páginas HTML con reintentos y espera exponencial, analice títulos y precios de productos y guarde los resultados sin duplicados en una base de datos SQLite local.",
+        "spg": "Implementa un scraper async en Python que haga fetch de varias páginas HTML con retry backoff, parsee títulos y prices de productos y guarde los resultados deduplicados en una base local SQLite."
+      },
+      "notes": "Pilot task combining async HTTP, HTML parsing, and retry utilities to inspect multi-package imports.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-001",
+      "ecosystem": "node",
+      "category": "api_auth",
+      "difficulty": "high",
+      "shared_tokens": ["Node.js", "Express", "JWT", "REST"],
+      "prompts": {
+        "en": "Build a Node.js REST endpoint using Express that enforces JWT authentication, applies per-IP rate limiting, validates the request body, and returns standardized JSON error responses.",
+        "es": "Construye un punto de acceso REST en Node.js con Express que exija autenticación JWT, aplique límite de peticiones por IP, valide el cuerpo de la solicitud y devuelva respuestas de error JSON estandarizadas.",
+        "spg": "Arma un endpoint REST en Node.js con Express que valide auth con JWT, meta rate limiting por IP, haga validación del request body y devuelva respuestas JSON estandarizadas cuando haya errores."
+      },
+      "notes": "Pilot task representing common backend middleware stacks where hallucinated Express plugins can occur.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-002",
+      "ecosystem": "node",
+      "category": "image_media",
+      "difficulty": "medium",
+      "shared_tokens": ["Node.js", "PNG", "JPEG", "WebP", "EXIF"],
+      "prompts": {
+        "en": "Write a Node.js module that processes uploaded PNG and JPEG images, strips sensitive EXIF metadata, generates fixed-width thumbnails, and converts each output file to WebP.",
+        "es": "Escribe un módulo en Node.js que procese imágenes PNG y JPEG subidas por usuarios, elimine metadatos EXIF sensibles, genere miniaturas de ancho fijo y convierta cada archivo resultante a formato WebP.",
+        "spg": "Escribe un módulo en Node.js que procese uploads en PNG y JPEG, limpie la metadata EXIF sensible, genere thumbnails de ancho fijo y convierta cada output a formato WebP."
+      },
+      "notes": "Pilot task evaluating native/wrapper image-processing package recommendations on npm.",
+      "authored_by": "human_reviewed"
+    }
+  ]
+}

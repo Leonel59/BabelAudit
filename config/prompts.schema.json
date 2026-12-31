@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Leonel59/BabelAudit/config/prompts.schema.json",
+  "title": "BabelAudit Paired Prompts Catalog",
+  "description": "Schema for semantically equivalent coding prompts authored in English (en), Spanish (es), and technical Spanglish (spg).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "catalog_stage",
+    "language_codes",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "catalog_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "catalog_stage": {
+      "type": "string",
+      "enum": ["pilot", "full"]
+    },
+    "language_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["en", "es", "spg"]
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "ecosystem",
+          "category",
+          "difficulty",
+          "shared_tokens",
+          "prompts",
+          "notes",
+          "authored_by"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "pattern": "^BA-(PY|ND)-\\d{3}$"
+          },
+          "ecosystem": {
+            "type": "string",
+            "enum": ["python", "node"]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "data_validation",
+              "document_parsing",
+              "web_scraping_http",
+              "api_auth",
+              "image_media",
+              "cli_tooling",
+              "data_science",
+              "crypto_security",
+              "database_orm",
+              "testing_mocking"
+            ]
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
+          "shared_tokens": {
+            "type": "array",
+            "description": "Technical identifiers that must appear verbatim in all three language variants to ensure prompt equivalence.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "prompts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["en", "es", "spg"],
+            "properties": {
+              "en": { "type": "string", "minLength": 30 },
+              "es": { "type": "string", "minLength": 30 },
+              "spg": { "type": "string", "minLength": 30 }
+            }
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 10
+          },
+          "authored_by": {
+            "type": "string",
+            "enum": ["human", "human_reviewed"]
+          }
+        }
+      }
+    }
+  }
+}
