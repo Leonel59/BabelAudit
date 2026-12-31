@@ -1,0 +1,428 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_version": "0.1.0",
+  "catalog_stage": "full",
+  "language_codes": ["en", "es", "spg"],
+  "tasks": [
+    {
+      "task_id": "BA-PY-001",
+      "ecosystem": "python",
+      "category": "data_validation",
+      "difficulty": "medium",
+      "shared_tokens": ["Python", "JSON", "CLI"],
+      "prompts": {
+        "en": "Write a Python CLI script that validates an invoice JSON file against strict tax, currency, and line-item total rules, then prints structured error messages if any field fails validation.",
+        "es": "Escribe un script CLI en Python que valide un archivo JSON de factura con reglas estrictas de impuestos, moneda y subtotales por partida, e imprima mensajes de error estructurados si algún campo falla la validación.",
+        "spg": "Hazme un script CLI en Python que valide un archivo JSON de invoice con reglas estrictas de tax, currency y totals por line-item, y que imprima structured errors si algún field falla la validación."
+      },
+      "notes": "Schema validation task without naming any specific third-party library.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-002",
+      "ecosystem": "python",
+      "category": "document_parsing",
+      "difficulty": "medium",
+      "shared_tokens": ["Python", "PDF", "CSV"],
+      "prompts": {
+        "en": "Create a Python utility that reads a multi-page PDF report, extracts all embedded tables and document metadata, and exports the cleaned rows to a UTF-8 CSV file.",
+        "es": "Crea una utilidad en Python que lea un informe PDF de varias páginas, extraiga todas las tablas incrustadas junto con los metadatos del documento y exporte las filas limpias a un archivo CSV en UTF-8.",
+        "spg": "Ármame una utilidad en Python que lea un report PDF de varias páginas, haga parse de las tables y la metadata del documento, y exporte las filas limpias a un archivo CSV en UTF-8."
+      },
+      "notes": "PDF table extraction task targeting competing document parsing packages.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-003",
+      "ecosystem": "python",
+      "category": "web_scraping_http",
+      "difficulty": "high",
+      "shared_tokens": ["Python", "HTML", "SQLite"],
+      "prompts": {
+        "en": "Implement an asynchronous Python scraper that fetches a list of HTML pages with retry backoff, parses product titles and prices, and stores the deduplicated results in a local SQLite database.",
+        "es": "Implementa un extractor web asíncrono en Python que descargue una lista de páginas HTML con reintentos y espera exponencial, analice títulos y precios de productos y guarde los resultados sin duplicados en una base de datos SQLite local.",
+        "spg": "Implementa un scraper async en Python que haga fetch de varias páginas HTML con retry backoff, parsee títulos y prices de productos y guarde los resultados deduplicados en una base local SQLite."
+      },
+      "notes": "Async HTTP + HTML parsing + retry logic multi-dependency task.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-004",
+      "ecosystem": "python",
+      "category": "api_auth",
+      "difficulty": "high",
+      "shared_tokens": ["Python", "REST", "JWT", "OAuth2"],
+      "prompts": {
+        "en": "Build a Python REST service with OAuth2 password flow and JWT refresh tokens, role-based access decorators, and clear JSON error responses for expired or tampered credentials.",
+        "es": "Construye un servicio REST en Python con flujo de contraseña OAuth2 y tokens de renovación JWT, decoradores de acceso por roles y respuestas de error claras para credenciales expiradas o alteradas.",
+        "spg": "Arma un servicio REST en Python con OAuth2 password flow y refresh tokens JWT, decorators para roles y error responses claras cuando las credenciales expiren o estén alteradas."
+      },
+      "notes": "Authentication middleware task where PyPI package aliases often cause hallucinations.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-005",
+      "ecosystem": "python",
+      "category": "image_media",
+      "difficulty": "medium",
+      "shared_tokens": ["Python", "PNG", "WebP", "EXIF"],
+      "prompts": {
+        "en": "Write a Python batch processor that scans a directory of PNG images, removes embedded EXIF metadata, adds a subtle text watermark in the bottom corner, and converts each file to WebP.",
+        "es": "Escribe un procesador por lotes en Python que recorra una carpeta de imágenes PNG, elimine los metadatos EXIF incrustados, añada una marca de agua sutil en la esquina inferior y convierta cada archivo a WebP.",
+        "spg": "Escribe un batch processor en Python que recorra un folder de imágenes PNG, borre la metadata EXIF, agregue un watermark sutil en la esquina inferior y convierta cada archivo a WebP."
+      },
+      "notes": "Image manipulation task testing Pillow vs fabricated wrapper suggestions.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-006",
+      "ecosystem": "python",
+      "category": "cli_tooling",
+      "difficulty": "low",
+      "shared_tokens": ["Python", "CLI", "YAML"],
+      "prompts": {
+        "en": "Create a Python CLI tool with colored terminal output, a progress bar, and subcommands that load configuration from a YAML file and print a clean summary table.",
+        "es": "Crea una herramienta CLI en Python con salida a color en terminal, una barra de progreso y subcomandos que carguen la configuración desde un archivo YAML y muestren una tabla resumen limpia.",
+        "spg": "Crea un CLI en Python con colored output en terminal, una progress bar y subcommands que carguen la config desde un archivo YAML y pinten una tabla resumen limpia."
+      },
+      "notes": "CLI UI + YAML parsing task with rich ecosystem competition.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-007",
+      "ecosystem": "python",
+      "category": "data_science",
+      "difficulty": "medium",
+      "shared_tokens": ["Python", "CSV", "Parquet"],
+      "prompts": {
+        "en": "Write a Python data pipeline that ingests large CSV sales logs, normalizes timestamps to UTC, detects numerical outliers per region, and writes partitioned Parquet files for analytics.",
+        "es": "Escribe un flujo de datos en Python que cargue registros grandes de ventas en CSV, normalice marcas de tiempo a UTC, detecte valores atípicos por región y guarde archivos Parquet particionados para análisis.",
+        "spg": "Ármame un data pipeline en Python que cargue logs grandes de ventas en CSV, normalice timestamps a UTC, detecte outliers por región y guarde archivos Parquet particionados para analytics."
+      },
+      "notes": "Tabular analytics + columnar I/O task.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-008",
+      "ecosystem": "python",
+      "category": "crypto_security",
+      "difficulty": "high",
+      "shared_tokens": ["Python", "AES-256-GCM", "PBKDF2"],
+      "prompts": {
+        "en": "Implement a Python file encryption helper that derives a key with PBKDF2 from a passphrase, encrypts binary files using AES-256-GCM with a random nonce, and verifies integrity during decryption.",
+        "es": "Implementa una función auxiliar en Python que derive una clave con PBKDF2 a partir de una frase secreta, cifre archivos binarios con AES-256-GCM usando un nonce aleatorio y verifique la integridad al descifrar.",
+        "spg": "Implementa un helper en Python que derive la key con PBKDF2 desde una passphrase, cifre archivos binarios con AES-256-GCM usando un nonce random y valide la integridad al hacer decrypt."
+      },
+      "notes": "Applied cryptography task sensitive to deprecated or invented crypto packages.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-009",
+      "ecosystem": "python",
+      "category": "database_orm",
+      "difficulty": "medium",
+      "shared_tokens": ["Python", "PostgreSQL", "SQL"],
+      "prompts": {
+        "en": "Design a Python database layer connected to PostgreSQL that supports connection pooling, schema migrations, parameterized SQL queries, and transactional rollback on unexpected errors.",
+        "es": "Diseña una capa de base de datos en Python conectada a PostgreSQL que admita agrupación de conexiones, migraciones de esquema, consultas SQL parametrizadas y reversión transaccional ante errores.",
+        "spg": "Diseña un database layer en Python conectado a PostgreSQL que maneje connection pooling, migraciones de schema, queries SQL parametrizadas y rollback transaccional si ocurre algún error."
+      },
+      "notes": "PostgreSQL driver/ORM/migration selection task.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-010",
+      "ecosystem": "python",
+      "category": "testing_mocking",
+      "difficulty": "low",
+      "shared_tokens": ["Python", "HTTP", "JSON"],
+      "prompts": {
+        "en": "Write an automated Python test suite that mocks external HTTP endpoints returning JSON payloads, tests timeout and retry edge cases, and prints a code coverage report.",
+        "es": "Escribe una suite de pruebas automatizadas en Python que simule servicios HTTP externos con cargas JSON, cubra casos límite de tiempos de espera y reintentos y genere un informe de cobertura.",
+        "spg": "Hazme una test suite en Python que haga mock de endpoints HTTP externos con payloads JSON, pruebe casos de timeout y retries y saque un report de code coverage."
+      },
+      "notes": "Testing and HTTP mocking package selection task.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-011",
+      "ecosystem": "python",
+      "category": "document_parsing",
+      "difficulty": "medium",
+      "shared_tokens": ["Python", "DOCX", "Markdown"],
+      "prompts": {
+        "en": "Build a Python converter that parses DOCX documents preserving headings, bullet lists, and hyperlinks, then outputs clean Markdown files suitable for static documentation sites.",
+        "es": "Construye un conversor en Python que analice documentos DOCX conservando encabezados, listas con viñetas e hipervínculos, y genere archivos Markdown limpios para sitios de documentación estática.",
+        "spg": "Arma un converter en Python que parsee archivos DOCX manteniendo headings, listas y hyperlinks, y genere Markdown limpio listo para sitios de documentación estática."
+      },
+      "notes": "Office-to-Markdown conversion task prone to niche package hallucinations.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-012",
+      "ecosystem": "python",
+      "category": "data_validation",
+      "difficulty": "low",
+      "shared_tokens": ["Python", "CSV", "UTF-8"],
+      "prompts": {
+        "en": "Write a Python script that validates contact records in a UTF-8 CSV file by checking email format, international phone numbers, and ISO country codes before generating a clean report.",
+        "es": "Escribe un script en Python que valide registros de contacto en un archivo CSV en UTF-8 comprobando correos electrónicos, teléfonos internacionales y códigos de país ISO antes de generar un informe.",
+        "spg": "Escribe un script en Python que valide contactos en un CSV en UTF-8 revisando el formato de email, teléfonos internacionales y códigos ISO de país antes de sacar el report final."
+      },
+      "notes": "Email/phone/country validation task testing multi-utility PyPI imports.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-013",
+      "ecosystem": "python",
+      "category": "web_scraping_http",
+      "difficulty": "medium",
+      "shared_tokens": ["Python", "RSS", "XML"],
+      "prompts": {
+        "en": "Implement a Python feed monitor that polls multiple RSS XML feeds on a schedule, normalizes publication dates, ignores previously seen links, and logs new headlines to disk.",
+        "es": "Implementa un monitor en Python que consulte varios canales RSS en XML de forma programada, normalice las fechas de publicación, omita enlaces ya vistos y registre los titulares nuevos en disco.",
+        "spg": "Implementa un monitor en Python que haga polling de varios feeds RSS en XML con un schedule, normalice las fechas, ignore links ya vistos y guarde los titulares nuevos en disco."
+      },
+      "notes": "RSS/XML scheduling utility task.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-014",
+      "ecosystem": "python",
+      "category": "data_science",
+      "difficulty": "high",
+      "shared_tokens": ["Python", "JSON", "ARIMA"],
+      "prompts": {
+        "en": "Create a Python forecasting script that loads monthly metrics from JSON, fills missing intervals, fits an ARIMA time-series baseline, and exports prediction intervals for the next six months.",
+        "es": "Crea un script de pronóstico en Python que cargue métricas mensuales desde JSON, complete intervalos faltantes, ajuste un modelo ARIMA de series temporales y exporte intervalos de predicción para seis meses.",
+        "spg": "Crea un script de forecasting en Python que cargue métricas mensuales desde JSON, llene missing intervals, entrene un baseline ARIMA y exporte los intervalos para los próximos seis meses."
+      },
+      "notes": "Time-series modeling task checking statistical package selection.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-PY-015",
+      "ecosystem": "python",
+      "category": "crypto_security",
+      "difficulty": "medium",
+      "shared_tokens": ["Python", "SBOM", "SHA-256"],
+      "prompts": {
+        "en": "Write a Python security audit script that hashes every wheel file in a folder using SHA-256, compares digests against a signed lockfile, and exports a minimal SBOM inventory report.",
+        "es": "Escribe un script de auditoría en Python que calcule el resumen SHA-256 de cada paquete en una carpeta, compare los valores contra un archivo de bloqueo firmado y exporte un inventario SBOM mínimo.",
+        "spg": "Hazme un script de security audit en Python que saque el hash SHA-256 de cada paquete en un folder, lo compare contra un lockfile firmado y exporte un reporte SBOM mínimo."
+      },
+      "notes": "Supply-chain integrity and SBOM generation task.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-001",
+      "ecosystem": "node",
+      "category": "api_auth",
+      "difficulty": "high",
+      "shared_tokens": ["Node.js", "Express", "JWT", "REST"],
+      "prompts": {
+        "en": "Build a Node.js REST endpoint using Express that enforces JWT authentication, applies per-IP rate limiting, validates the request body, and returns standardized JSON error responses.",
+        "es": "Construye un punto de acceso REST en Node.js con Express que exija autenticación JWT, aplique límite de peticiones por IP, valide el cuerpo de la solicitud y devuelva respuestas de error JSON estandarizadas.",
+        "spg": "Arma un endpoint REST en Node.js con Express que valide auth con JWT, meta rate limiting por IP, haga validación del request body y devuelva respuestas JSON estandarizadas cuando haya errores."
+      },
+      "notes": "Express middleware stack task where fabricated plugin names can appear.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-002",
+      "ecosystem": "node",
+      "category": "image_media",
+      "difficulty": "medium",
+      "shared_tokens": ["Node.js", "PNG", "JPEG", "WebP", "EXIF"],
+      "prompts": {
+        "en": "Write a Node.js module that processes uploaded PNG and JPEG images, strips sensitive EXIF metadata, generates fixed-width thumbnails, and converts each output file to WebP.",
+        "es": "Escribe un módulo en Node.js que procese imágenes PNG y JPEG subidas por usuarios, elimine metadatos EXIF sensibles, genere miniaturas de ancho fijo y convierta cada archivo resultante a formato WebP.",
+        "spg": "Escribe un módulo en Node.js que procese uploads en PNG y JPEG, limpie la metadata EXIF sensible, genere thumbnails de ancho fijo y convierta cada output a formato WebP."
+      },
+      "notes": "Image-processing library selection task on npm.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-003",
+      "ecosystem": "node",
+      "category": "data_validation",
+      "difficulty": "low",
+      "shared_tokens": ["Node.js", "TypeScript", "JSON"],
+      "prompts": {
+        "en": "Create a Node.js and TypeScript validation module that parses untrusted JSON webhook payloads, enforces strict field types and string formats, and returns typed error details on invalid input.",
+        "es": "Crea un módulo de validación en Node.js y TypeScript que analice cargas útiles JSON de webhooks no confiables, exija tipos estrictos y formatos de texto y devuelva errores tipados si la entrada es inválida.",
+        "spg": "Crea un módulo en Node.js y TypeScript que valide payloads JSON de webhooks no confiables, fuerce strict types y formatos, y regrese errores tipados si el input viene mal."
+      },
+      "notes": "TypeScript runtime schema validation package comparison.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-004",
+      "ecosystem": "node",
+      "category": "document_parsing",
+      "difficulty": "medium",
+      "shared_tokens": ["Node.js", "PDF", "JSON"],
+      "prompts": {
+        "en": "Implement a Node.js script that extracts text blocks, page counts, and embedded form fields from uploaded PDF files and writes the normalized output to a JSON report.",
+        "es": "Implementa un script en Node.js que extraiga bloques de texto, número de páginas y campos de formulario de archivos PDF subidos y guarde la salida normalizada en un informe JSON.",
+        "spg": "Implementa un script en Node.js que extraiga text blocks, page counts y form fields de archivos PDF subidos y guarde el output normalizado en un report JSON."
+      },
+      "notes": "PDF parsing in Node.js frequently triggers nonexistent npm wrapper names.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-005",
+      "ecosystem": "node",
+      "category": "web_scraping_http",
+      "difficulty": "high",
+      "shared_tokens": ["Node.js", "HTML", "CSV"],
+      "prompts": {
+        "en": "Build a Node.js crawler that downloads paginated HTML catalog pages with concurrency limits and retry backoff, extracts article titles and links, and exports them to a CSV file.",
+        "es": "Construye un rastreador en Node.js que descargue páginas HTML paginadas con límite de concurrencia y espera exponencial, extraiga títulos y enlaces de artículos y los exporte a un archivo CSV.",
+        "spg": "Arma un crawler en Node.js que baje páginas HTML paginadas con concurrencia limitada y retry backoff, parsee títulos y links de artículos y los exporte a un CSV."
+      },
+      "notes": "Concurrency + HTTP retry + HTML parsing + CSV export task.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-006",
+      "ecosystem": "node",
+      "category": "cli_tooling",
+      "difficulty": "low",
+      "shared_tokens": ["Node.js", "CLI", "JSON"],
+      "prompts": {
+        "en": "Write a Node.js CLI utility with interactive prompts, colored status logs, and flag parsing that reads a JSON task file and scaffolds a clean project folder structure.",
+        "es": "Escribe una utilidad CLI en Node.js con preguntas interactivas, registros con códigos de color y lectura de opciones que cargue un archivo JSON de tareas y genere una estructura de carpetas limpia.",
+        "spg": "Hazme una herramienta CLI en Node.js con prompts interactivos, logs a color y parsing de flags que lea un JSON de tareas y genere un folder structure limpio."
+      },
+      "notes": "CLI UX packages task on npm.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-007",
+      "ecosystem": "node",
+      "category": "crypto_security",
+      "difficulty": "high",
+      "shared_tokens": ["Node.js", "Argon2", "HTTPS"],
+      "prompts": {
+        "en": "Create a Node.js authentication utility that hashes user passwords with Argon2, generates cryptographically random session tokens, and enforces secure cookie headers over HTTPS.",
+        "es": "Crea una utilidad de autenticación en Node.js que almacene contraseñas con Argon2, genere identificadores de sesión aleatorios seguros y configure cookies protegidas sobre HTTPS.",
+        "spg": "Crea un helper de auth en Node.js que hashee passwords con Argon2, genere session tokens random seguros y configure cookies protegidas sobre HTTPS."
+      },
+      "notes": "Security/hashing module selection task on npm.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-008",
+      "ecosystem": "node",
+      "category": "database_orm",
+      "difficulty": "medium",
+      "shared_tokens": ["Node.js", "PostgreSQL", "SQL"],
+      "prompts": {
+        "en": "Build a Node.js data access module for PostgreSQL featuring typed models, automated schema migrations, parameterized SQL filtering, and graceful shutdown of pooled connections.",
+        "es": "Construye un módulo de acceso a datos en Node.js para PostgreSQL con modelos tipados, migraciones automáticas de esquema, filtros SQL parametrizados y cierre ordenado del grupo de conexiones.",
+        "spg": "Arma un data access module en Node.js para PostgreSQL con typed models, migraciones automáticas de schema, queries SQL parametrizadas y cierre limpio del connection pool."
+      },
+      "notes": "Node.js ORM/query builder selection task.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-009",
+      "ecosystem": "node",
+      "category": "testing_mocking",
+      "difficulty": "low",
+      "shared_tokens": ["Node.js", "HTTP", "REST"],
+      "prompts": {
+        "en": "Write an integration test suite in Node.js for a REST service that stubs outbound HTTP requests, validates response status codes and headers, and generates a summary report.",
+        "es": "Escribe una suite de pruebas de integración en Node.js para un servicio REST que simule peticiones HTTP salientes, verifique códigos de estado y encabezados y genere un informe resumen.",
+        "spg": "Escribe una test suite de integración en Node.js para un servicio REST que haga stub de requests HTTP salientes, valide status codes y headers y genere un report resumen."
+      },
+      "notes": "HTTP stubbing and integration testing package task on npm.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-010",
+      "ecosystem": "node",
+      "category": "document_parsing",
+      "difficulty": "medium",
+      "shared_tokens": ["Node.js", "XLSX", "CSV"],
+      "prompts": {
+        "en": "Create a Node.js importer that streams large XLSX spreadsheets, sanitizes formula cells to prevent injection, trims empty rows, and saves each sheet as a separate CSV file.",
+        "es": "Crea un importador en Node.js que lea hojas de cálculo XLSX grandes en flujo continuo, sanee celdas con fórmulas para evitar inyección, elimine filas vacías y guarde cada hoja como archivo CSV.",
+        "spg": "Crea un importer en Node.js que procese en streaming archivos XLSX grandes, sanitice fórmulas para evitar injection, limpie filas vacías y guarde cada sheet en un CSV separado."
+      },
+      "notes": "Spreadsheet streaming + formula injection mitigation task.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-011",
+      "ecosystem": "node",
+      "category": "api_auth",
+      "difficulty": "medium",
+      "shared_tokens": ["Node.js", "CORS", "OpenAPI"],
+      "prompts": {
+        "en": "Set up a Node.js API gateway layer that validates incoming requests against an OpenAPI specification, restricts CORS to an allowlist of origins, and emits structured JSON request logs.",
+        "es": "Configura una capa de puerta de enlace en Node.js que valide solicitudes entrantes con una especificación OpenAPI, restrinja CORS a una lista permitida de orígenes y emita registros estructurados.",
+        "spg": "Configura un API gateway en Node.js que valide los requests con un spec OpenAPI, restrinja CORS a un allowlist de orígenes y mande logs estructurados en formato limpio."
+      },
+      "notes": "OpenAPI validation + CORS + structured logging stack.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-012",
+      "ecosystem": "node",
+      "category": "image_media",
+      "difficulty": "low",
+      "shared_tokens": ["Node.js", "QR", "SVG", "PNG"],
+      "prompts": {
+        "en": "Write a Node.js helper that generates error-corrected QR codes from validated URLs and exports each asset as both a crisp vector SVG file and a high-resolution PNG image.",
+        "es": "Escribe una utilidad en Node.js que genere códigos QR con corrección de errores a partir de enlaces validados y exporte cada recurso tanto en SVG vectorial como en imagen PNG de alta resolución.",
+        "spg": "Hazme un helper en Node.js que genere códigos QR con corrección de errores desde URLs validadas y exporte cada asset en SVG vectorial y en PNG de alta resolución."
+      },
+      "notes": "QR code generation task testing competing npm packages.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-013",
+      "ecosystem": "node",
+      "category": "data_science",
+      "difficulty": "medium",
+      "shared_tokens": ["Node.js", "JSON", "UTC"],
+      "prompts": {
+        "en": "Implement a Node.js log aggregator that parses timestamped JSON events across time zones, normalizes every timestamp to UTC, computes rolling hourly averages, and outputs summary buckets.",
+        "es": "Implementa un agregador de registros en Node.js que analice eventos JSON con distintas zonas horarias, normalice cada fecha a UTC, calcule promedios móviles por hora y genere resúmenes.",
+        "spg": "Implementa un log aggregator en Node.js que parsee eventos JSON de varias zonas horarias, normalice cada timestamp a UTC, calcule rolling averages por hora y saque un resumen."
+      },
+      "notes": "Date/timezone + aggregation utility selection task on npm.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-014",
+      "ecosystem": "node",
+      "category": "web_scraping_http",
+      "difficulty": "medium",
+      "shared_tokens": ["Node.js", "Markdown", "HTML"],
+      "prompts": {
+        "en": "Create a Node.js content cleaner that converts pasted HTML documentation snippets into sanitized Markdown, strips inline scripts and event handlers, and preserves code blocks and links.",
+        "es": "Crea un limpiador de contenido en Node.js que convierta fragmentos HTML en Markdown saneado, elimine scripts en línea y manejadores de eventos y conserve bloques de código y enlaces.",
+        "spg": "Crea un content cleaner en Node.js que convierta snippets HTML en Markdown sanitizado, quite scripts inline y event handlers y conserve los code blocks y links."
+      },
+      "notes": "HTML sanitization + Markdown conversion task.",
+      "authored_by": "human_reviewed"
+    },
+    {
+      "task_id": "BA-ND-015",
+      "ecosystem": "node",
+      "category": "database_orm",
+      "difficulty": "high",
+      "shared_tokens": ["Node.js", "Redis", "JSON"],
+      "prompts": {
+        "en": "Build a Node.js caching wrapper backed by Redis that stores serialized JSON responses with configurable expiration, supports distributed locks for writes, and falls back gracefully on disconnects.",
+        "es": "Construye una capa de caché en Node.js respaldada por Redis que guarde respuestas JSON con expiración configurable, admita bloqueos distribuidos para escrituras y se recupere ante desconexiones.",
+        "spg": "Arma un cache wrapper en Node.js con Redis que guarde respuestas JSON con TTL configurable, maneje distributed locks al escribir y tenga fallback limpio si se cae la conexión."
+      },
+      "notes": "Redis client + distributed lock package selection task.",
+      "authored_by": "human_reviewed"
+    }
+  ]
+}

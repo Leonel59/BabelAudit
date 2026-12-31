@@ -334,6 +334,20 @@ def validate_config_dir(config_dir: Path) -> tuple[list[str], dict[str, str]]:
             f"prompts_pilot.json: expected {expected_pilot_tasks} tasks per protocol.json, found {actual_tasks}."
         )
 
+    full_path = config_dir / "prompts_full.json"
+    if full_path.is_file():
+        manifest["prompts_full.json"] = sha256_file(full_path)
+        full = load_json_strict(full_path)
+        errors.extend(validate_catalog(full, expected_schema_version=protocol.get("schema_version", "1.0.0")))
+        sample_plan = protocol.get("sample_size_plan", {})
+        min_full = sample_plan.get("full_base_tasks_min")
+        max_full = sample_plan.get("full_base_tasks_max")
+        actual_full = len(full.get("tasks", []))
+        if min_full is not None and actual_full < min_full:
+            errors.append(f"prompts_full.json: expected >= {min_full} tasks, found {actual_full}.")
+        if max_full is not None and actual_full > max_full:
+            errors.append(f"prompts_full.json: expected <= {max_full} tasks, found {actual_full}.")
+
     return errors, manifest
 
 

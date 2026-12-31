@@ -28,10 +28,23 @@ class TestPhase1Config(unittest.TestCase):
         self.assertEqual(errors, [], f"Unexpected errors: {errors}")
         self.assertEqual(
             set(manifest.keys()),
-            {"protocol.json", "prompts.schema.json", "prompts_pilot.json"},
+            {"protocol.json", "prompts.schema.json", "prompts_pilot.json", "prompts_full.json"},
         )
         for digest in manifest.values():
             self.assertEqual(len(digest), 64)
+
+    def test_full_catalog_exact_counts_and_category_coverage(self) -> None:
+        full = load_json_strict(CONFIG_DIR / "prompts_full.json")
+        tasks = full["tasks"]
+        self.assertEqual(full["catalog_stage"], "full")
+        self.assertEqual(len(tasks), 30)
+        py_count = sum(1 for t in tasks if t["ecosystem"] == "python")
+        nd_count = sum(1 for t in tasks if t["ecosystem"] == "node")
+        self.assertEqual((py_count, nd_count), (15, 15))
+        total_prompts = sum(len(t["prompts"]) for t in tasks)
+        self.assertEqual(total_prompts, 90)
+        categories = {t["category"] for t in tasks}
+        self.assertEqual(len(categories), 10)
 
     def test_pilot_exact_counts_and_balance(self) -> None:
         tasks = self.pilot["tasks"]
